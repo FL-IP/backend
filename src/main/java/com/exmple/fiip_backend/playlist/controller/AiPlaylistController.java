@@ -1,4 +1,4 @@
-package playlist.controller;
+package com.exmple.fiip_backend.playlist.service;
 
 import playlist.dto.AiPlaylistDto;
 import playlist.dto.AiReq;

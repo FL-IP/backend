@@ -1,5 +1,4 @@
-// GuestDto.java
-package share.dto;
+package com.exmple.fiip_backend.playlist.service;
 
 public class GuestDto {
 

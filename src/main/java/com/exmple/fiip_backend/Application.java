@@ -1,4 +1,4 @@
-package com.example.fiip_backend;
+package com.exmple.fiip_backend;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

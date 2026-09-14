@@ -1,4 +1,4 @@
-package share.service;
+package com.exmple.fiip_backend.playlist.service;
 
 import share.dto.GuestDto;
 import share.dto.GuestReq;
