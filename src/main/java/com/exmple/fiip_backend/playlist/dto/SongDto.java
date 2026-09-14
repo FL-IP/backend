@@ -1,5 +1,3 @@
-package com.exmple.fiip_backend.playlist.dto;
-
 package playlist.dto;
 
 public class SongDto {

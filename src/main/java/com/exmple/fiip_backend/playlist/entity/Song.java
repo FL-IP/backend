@@ -1,5 +1,3 @@
-package com.exmple.fiip_backend.playlist.entity;
-
 package playlist.entity;
 
 import jakarta.persistence.*;

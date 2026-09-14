@@ -1,5 +1,3 @@
-package com.exmple.fiip_backend.playlist.repository;
-
 package playlist.repository;
 
 import playlist.entity.Song;

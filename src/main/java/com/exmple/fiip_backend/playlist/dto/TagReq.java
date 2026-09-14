@@ -1,5 +1,3 @@
-package com.exmple.fiip_backend.playlist;
-
 package playlist.dto;
 
 import java.util.List;

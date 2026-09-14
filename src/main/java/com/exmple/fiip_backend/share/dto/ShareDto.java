@@ -1,5 +1,3 @@
-package com.exmple.fiip_backend.share;
-
 package share.dto;
 
 public class ShareDto {

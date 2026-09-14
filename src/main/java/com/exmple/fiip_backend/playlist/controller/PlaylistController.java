@@ -1,5 +1,3 @@
-package com.exmple.fiip_backend.playlist.controller;
-
 package playlist.controller;
 
 import playlist.dto.SongDto;

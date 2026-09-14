@@ -1,5 +1,3 @@
-package com.exmple.fiip_backend.share.service;
-
 package share.service;
 
 import share.dto.ShareDto;

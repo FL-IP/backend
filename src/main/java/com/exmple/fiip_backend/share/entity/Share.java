@@ -1,5 +1,3 @@
-package com.exmple.fiip_backend.share.entity;
-
 package share.entity;
 
 import jakarta.persistence.*;

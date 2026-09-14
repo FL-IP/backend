@@ -1,5 +1,3 @@
-package com.exmple.fiip_backend.share.repository;
-
 package share.repository;
 
 import share.entity.Share;
