@@ -1,9 +1,11 @@
-package com.exmple.fiip_backend.playlist.service;
+package com.exmple.fiip_backend.playlist.controller;
 
-import playlist.dto.SongDto;
-import playlist.dto.TagReq;
-import playlist.service.PlaylistService;
+import com.exmple.fiip_backend.playlist.dto.SongDto;
+import com.exmple.fiip_backend.playlist.dto.TagReq;
+import com.exmple.fiip_backend.playlist.service.PlaylistService;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 import java.util.List;
 

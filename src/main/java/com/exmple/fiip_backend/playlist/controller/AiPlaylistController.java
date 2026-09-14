@@ -1,8 +1,8 @@
-package com.exmple.fiip_backend.playlist.service;
+package com.exmple.fiip_backend.playlist.controller;
 
-import playlist.dto.AiPlaylistDto;
-import playlist.dto.AiReq;
-import playlist.service.AiPlaylistService;
+import com.exmple.fiip_backend.playlist.dto.AiPlaylistDto;
+import com.exmple.fiip_backend.playlist.dto.AiReq;
+import com.exmple.fiip_backend.playlist.service.AiPlaylistService;
 import org.springframework.web.bind.annotation.*;
 
 @RestController

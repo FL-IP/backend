@@ -1,8 +1,8 @@
-package com.exmple.fiip_backend.playlist.service;
+package com.exmple.fiip_backend.share.controller;
 
-import share.dto.GuestDto;
-import share.dto.GuestReq;
-import share.service.GuestService;
+import com.exmple.fiip_backend.share.dto.GuestDto;
+import com.exmple.fiip_backend.share.dto.GuestReq;
+import com.exmple.fiip_backend.share.service.GuestService;
 import org.springframework.web.bind.annotation.*;
 
 @RestController

@@ -1,6 +1,6 @@
-package playlist.repository;
+package com.exmple.fiip_backend.playlist.repository;
 
-import playlist.entity.Playlist;
+import com.exmple.fiip_backend.playlist.entity.Playlist;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface PlaylistRepo extends JpaRepository<Playlist, Long> {

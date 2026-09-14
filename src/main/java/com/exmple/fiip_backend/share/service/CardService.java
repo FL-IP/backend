@@ -1,10 +1,13 @@
-package share.service;
+package com.exmple.fiip_backend.share.service;
 
-import share.dto.CardDto;
-import share.dto.CardReq;
-import share.entity.Card;
-import share.repository.CardRepo;
+import com.exmple.fiip_backend.share.dto.CardDto;
+import com.exmple.fiip_backend.share.dto.CardReq;
+import com.exmple.fiip_backend.share.entity.Card;
+import com.exmple.fiip_backend.share.repository.CardRepo;
 import org.springframework.stereotype.Service;
+
+import java.util.Arrays;
+import java.util.List;
 
 import java.util.Arrays;
 import java.util.List;

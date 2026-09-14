@@ -1,8 +1,8 @@
-package share.controller;
+package com.exmple.fiip_backend.share.controller;
 
-import share.dto.CardDto;
-import share.dto.CardReq;
-import share.service.CardService;
+import com.exmple.fiip_backend.share.dto.CardDto;
+import com.exmple.fiip_backend.share.dto.CardReq;
+import com.exmple.fiip_backend.share.service.CardService;
 import org.springframework.web.bind.annotation.*;
 
 @RestController

@@ -1,10 +1,12 @@
-package share.service;
+package com.exmple.fiip_backend.share.service;
 
-import share.dto.ShareDto;
-import share.dto.ShareReq;
-import share.entity.Share;
-import share.repository.ShareRepo;
+import com.exmple.fiip_backend.share.dto.ShareDto;
+import com.exmple.fiip_backend.share.dto.ShareReq;
+import com.exmple.fiip_backend.share.entity.Share;
+import com.exmple.fiip_backend.share.repository.ShareRepo;
 import org.springframework.stereotype.Service;
+
+import java.util.UUID;
 
 import java.util.UUID;
 

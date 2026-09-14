@@ -1,9 +1,9 @@
-package com.exmple.fiip_backend.playlist.service;
+package com.exmple.fiip_backend.share.service;
 
-import share.dto.GuestDto;
-import share.dto.GuestReq;
-import share.entity.GuestShare;
-import share.repository.GuestRepo;
+import com.exmple.fiip_backend.share.dto.GuestDto;
+import com.exmple.fiip_backend.share.dto.GuestReq;
+import com.exmple.fiip_backend.share.entity.GuestShare;
+import com.exmple.fiip_backend.share.repository.GuestRepo;
 import org.springframework.stereotype.Service;
 
 import java.util.UUID;

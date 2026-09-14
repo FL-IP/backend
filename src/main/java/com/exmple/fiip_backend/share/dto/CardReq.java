@@ -1,4 +1,4 @@
-package share.dto;
+package com.exmple.fiip_backend.share.dto;
 
 public class CardReq {
 

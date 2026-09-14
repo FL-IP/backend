@@ -1,10 +1,10 @@
-package playlist.service;
+package com.exmple.fiip_backend.playlist.service;
 
-import playlist.dto.AiPlaylistDto;
-import playlist.dto.AiReq;
-import playlist.dto.SongDto;
-import playlist.entity.Playlist;
-import playlist.repository.PlaylistRepo;
+import com.exmple.fiip_backend.playlist.dto.AiPlaylistDto;
+import com.exmple.fiip_backend.playlist.dto.AiReq;
+import com.exmple.fiip_backend.playlist.dto.SongDto;
+import com.exmple.fiip_backend.playlist.entity.Playlist;
+import com.exmple.fiip_backend.playlist.repository.PlaylistRepo;
 import org.springframework.stereotype.Service;
 
 import java.util.Arrays;

@@ -1,7 +1,8 @@
-package share.repository;
+package com.exmple.fiip_backend.share.repository;
 
-import share.entity.GuestShare;
+import com.exmple.fiip_backend.share.entity.GuestShare;
 import org.springframework.data.jpa.repository.JpaRepository;
+
 import java.util.Optional;
 
 public interface GuestRepo extends JpaRepository<GuestShare, Long> {

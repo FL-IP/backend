@@ -1,6 +1,6 @@
-package playlist.repository;
+package com.exmple.fiip_backend.playlist.repository;
 
-import playlist.entity.Song;
+import com.exmple.fiip_backend.playlist.entity.Song;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;

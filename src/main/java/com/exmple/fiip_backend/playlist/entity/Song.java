@@ -1,4 +1,4 @@
-package playlist.entity;
+package com.exmple.fiip_backend.playlist.entity;
 
 import jakarta.persistence.*;
 import java.util.List;

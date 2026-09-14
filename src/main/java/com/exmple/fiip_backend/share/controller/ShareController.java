@@ -1,8 +1,8 @@
-package share.controller;
+package com.exmple.fiip_backend.share.controller;
 
-import share.dto.ShareDto;
-import share.dto.ShareReq;
-import share.service.ShareService;
+import com.exmple.fiip_backend.share.dto.ShareDto;
+import com.exmple.fiip_backend.share.dto.ShareReq;
+import com.exmple.fiip_backend.share.service.ShareService;
 import org.springframework.web.bind.annotation.*;
 
 @RestController

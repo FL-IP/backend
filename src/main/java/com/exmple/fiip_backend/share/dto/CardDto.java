@@ -1,4 +1,4 @@
-package com.exmple.fiip_backend.playlist.service;
+package com.exmple.fiip_backend.share.dto;
 
 public class CardDto {
 

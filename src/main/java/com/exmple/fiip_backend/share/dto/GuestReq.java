@@ -1,5 +1,4 @@
-// GuestReq.java
-package share.dto;
+package com.exmple.fiip_backend.share.dto;
 
 public class GuestReq {
 
