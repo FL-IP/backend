@@ -1,9 +1,11 @@
 package com.exmple.fiip_backend.playlist.entity;
 
 import jakarta.persistence.*;
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
+@Table(name = "songs")
 public class Song {
 
     @Id
@@ -15,9 +17,18 @@ public class Song {
     private String audioUrl;
 
     @ElementCollection
-    private List<String> tags;
+    @CollectionTable(name = "song_tags", joinColumns = @JoinColumn(name = "song_id"))
+    @Column(name = "tag")
+    private List<String> tags = new ArrayList<>();
 
-    public Song() {}
+    protected Song() {}
+
+    public Song(String title, String artist, String audioUrl, List<String> tags) {
+        this.title = title;
+        this.artist = artist;
+        this.audioUrl = audioUrl;
+        this.tags = tags;
+    }
 
     public Long getId() { return id; }
     public String getTitle() { return title; }

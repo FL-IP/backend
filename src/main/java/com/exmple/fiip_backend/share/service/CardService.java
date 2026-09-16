@@ -5,14 +5,13 @@ import com.exmple.fiip_backend.share.dto.CardReq;
 import com.exmple.fiip_backend.share.entity.Card;
 import com.exmple.fiip_backend.share.repository.CardRepo;
 import org.springframework.stereotype.Service;
-
-import java.util.Arrays;
-import java.util.List;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Arrays;
 import java.util.List;
 
 @Service
+@Transactional
 public class CardService {
 
     private final CardRepo cardRepo;
@@ -23,17 +22,19 @@ public class CardService {
     }
 
     public CardDto createCardImage(CardReq req) {
-        // 테마 검증
-        if (!ALLOWED_THEMES.contains(req.getThemeType().toUpperCase())) {
-            throw new IllegalArgumentException("지원하지 않는 레트로 테마입니다: " + req.getThemeType());
+        // null 및 공백 검증
+        if (req.getThemeType() == null || req.getThemeType().trim().isEmpty()) {
+            throw new IllegalArgumentException("테마 타입이 지정되지 않았증니다.");
         }
 
         String theme = req.getThemeType().toUpperCase();
 
-        // 기존 생성된 카드가 있으면 반환, 없으면 합성 이미지 URL 생성 후 저장
+        if (!ALLOWED_THEMES.contains(theme)) {
+            throw new IllegalArgumentException("지원하지 않는 레트로 테마입니다: " + req.getThemeType());
+        }
+
         Card card = cardRepo.findByPlaylistIdAndThemeType(req.getPlaylistId(), theme)
                 .orElseGet(() -> {
-                    // 프론트엔드 또는 이미지 서버에서 렌더링할 렌더링 URL 생성
                     String generatedImageUrl = "http://localhost:8080/images/cards/" + req.getPlaylistId() + "_" + theme + ".png";
                     return cardRepo.save(new Card(req.getPlaylistId(), theme, generatedImageUrl));
                 });
