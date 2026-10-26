@@ -5,6 +5,7 @@ import com.exmple.fiip_backend.user.dto.MemberResponse;
 import com.exmple.fiip_backend.user.dto.SignupRequest;
 import com.exmple.fiip_backend.user.repository.MemberRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
 @Service
 public class MemberService {
