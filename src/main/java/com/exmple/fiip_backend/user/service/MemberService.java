@@ -4,50 +4,47 @@ import com.exmple.fiip_backend.user.domain.Member;
 import com.exmple.fiip_backend.user.dto.MemberResponse;
 import com.exmple.fiip_backend.user.dto.SignupRequest;
 import com.exmple.fiip_backend.user.repository.MemberRepository;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.util.StringUtils;
 
 @Service
+@RequiredArgsConstructor // 비즈니스 로직을 처리하는 클래스
 public class MemberService {
 
-    private final MemberRepository memberRepository;
+    private final MemberRepository memberRepository; // 회원조회, 저장
+    private final PasswordEncoder passwordEncoder; // 암호화
 
-    public MemberService(MemberRepository memberRepository) {
-        this.memberRepository = memberRepository;
-    }
-
+    // 회원가입 요청을 받아 처리
     public MemberResponse signup(SignupRequest request) {
-        validate(request);
+        validate(request); // 중복 검사
 
-        if (memberRepository.findByLoginId(request.loginId()).isPresent()) {
-            throw new DuplicateMemberException("이미 사용 중인 로그인 아이디입니다.");
-        }
+        //중복
         if (memberRepository.findByEmail(request.email()).isPresent()) {
             throw new DuplicateMemberException("이미 사용 중인 이메일입니다.");
         }
 
+        // 회원가입 요청값으로 객체 만듬
         Member member = new Member(
-                request.loginId(),
                 request.email(),
                 request.nickname(),
                 request.currentTheme(),
-                request.pw(),
+                passwordEncoder.encode(request.pw()),
                 request.name()
         );
         return MemberResponse.from(memberRepository.save(member));
+        //memberReponse 객체를 반환
     }
 
+    // 회원가입 필수값이 비어있는지
     private void validate(SignupRequest request) {
         if (request == null
-                || isBlank(request.loginId())
-                || isBlank(request.email())
-                || isBlank(request.pw())
-                || isBlank(request.name())) {
+                || !StringUtils.hasText(request.email())
+                || !StringUtils.hasText(request.pw())
+                || !StringUtils.hasText(request.name())) {
+
             throw new InvalidSignupException("loginId, email, pw, name은 필수입니다.");
         }
-    }
-
-    private boolean isBlank(String value) {
-        return value == null || value.isBlank();
     }
 }
