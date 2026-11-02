@@ -7,7 +7,6 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import lombok.AccessLevel;
-import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
@@ -21,10 +20,7 @@ public class Member {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "login_id", nullable = false, unique = true, length = 50)
-    private String loginId;
-
-    @Column(nullable = false, unique = true, length = 100)
+    @Column(name = "email", nullable = false, unique = true, length = 50)
     private String email;
 
     @Column(nullable = false, length = 50)
@@ -39,9 +35,8 @@ public class Member {
     @Column(nullable = false, length = 50)
     private String name;
 
-    public Member(String loginId, String email, String nickname,
+    public Member(String email, String nickname,
                   String currentTheme, String pw, String name) {
-        this.loginId = loginId;
         this.email = email;
         this.nickname = nickname;
         this.currentTheme = currentTheme;
