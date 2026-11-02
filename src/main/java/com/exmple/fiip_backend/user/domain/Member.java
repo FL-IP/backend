@@ -1,40 +1,41 @@
 package com.exmple.fiip_backend.user.domain;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
-@Entity
-@Getter
-@Table(name = "users")
-@NoArgsConstructor(access = AccessLevel.PROTECTED)
+@Entity // 이 클래스를 DB테이블과 연결
+@Getter // 조회 메서드를 자동 생성
+@Table(name = "users") // 연결할 테이블이름 : users
+@NoArgsConstructor(access = AccessLevel.PROTECTED) // JPA가 사용할 빈 생성자를 자동 생성
 public class Member {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Id // 기본키
+    @GeneratedValue(strategy = GenerationType.IDENTITY) // 회원이 저장될 때 자동으로 만들어 달라
     private Long id;
 
     @Column(name = "email", nullable = false, unique = true, length = 50)
+    // 칼럼 이름 email, 필수값, 같은 이매일 중복X, 최대 50자
     private String email;
 
     @Column(nullable = false, length = 50)
+    // 필수값, 최대 50자
     private String nickname;
 
     @Column(name = "current_theme", length = 30)
+    // 칼럼 이름 current_theme, 최대 30자
     private String currentTheme;
 
     @Column(nullable = false, length = 255)
+    // 필수값, 255자
     private String pw;
 
     @Column(nullable = false, length = 50)
+    // 필수값, 최대50자
     private String name;
 
+    // 초기화
     public Member(String email, String nickname,
                   String currentTheme, String pw, String name) {
         this.email = email;
