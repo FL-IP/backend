@@ -4,6 +4,7 @@ package com.exmple.fiip_backend.auth.controller;
 import com.exmple.fiip_backend.auth.dto.LoginRequest;
 import com.exmple.fiip_backend.auth.service.AuthService;
 import com.exmple.fiip_backend.user.dto.MemberResponse;
+import com.exmple.fiip_backend.auth.dto.LoginResponse;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -18,6 +19,7 @@ import org.springframework.web.bind.annotation.RestController;
 public class AuthController {
 
     // 실제 로그인 처리를 담당하는 서비스
+    //AuthService를 사용하기 위해
     private final AuthService authService;
 
     // 생성자
@@ -28,9 +30,10 @@ public class AuthController {
     //post방식으로 /login요청 받기
     @PostMapping("/login")
     // 프론트가 보낸 JSON을 LoginRequest객체로 바꿔줌
-    public ResponseEntity<MemberResponse> login(@RequestBody LoginRequest request) {
+    public ResponseEntity<LoginResponse> login(@RequestBody LoginRequest request) {
         // @RequestBody : josn데이터를 자바 객체로
-        MemberResponse response = authService.login(request);
+
+        LoginResponse response = authService.login(request);
 
         return ResponseEntity.ok(response);
 //

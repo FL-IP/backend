@@ -1,6 +1,8 @@
 package com.exmple.fiip_backend.auth.service;
 
 import com.exmple.fiip_backend.auth.dto.LoginRequest;
+import com.exmple.fiip_backend.auth.dto.LoginResponse;
+import com.exmple.fiip_backend.auth.jwt.JwtTokenProvider;
 import com.exmple.fiip_backend.user.domain.Member;
 import com.exmple.fiip_backend.user.dto.MemberResponse;
 import com.exmple.fiip_backend.user.repository.MemberRepository;
@@ -19,8 +21,10 @@ public class AuthService {
     private final MemberRepository memberRepository;
     //입력한 비번 = 비번
     private final PasswordEncoder passwordEncoder;
+    //jvt생성기를 사용할 수 있도록 저장
+    private final JwtTokenProvider jwtTokenProvider;
 
-    public MemberResponse login(LoginRequest request) {
+    public LoginResponse login(LoginRequest request) {
 
         // 입력한 이메일로 DB에서 회원찾기
         Optional<Member> result = memberRepository.findByEmail(request.getEmail());
@@ -44,9 +48,18 @@ public class AuthService {
             throw new LoginException("이메일 또는 비밀번호가 틀렸습니다");
         }
 
+        //로그인에 성공한 회원의 이메일 가저 오기
+        String email = member.getEmail();
 
-        // 로그인에 성공한 회원을 MemberResponse로 바꿈
-        return MemberResponse.from(member);
+        // 이메일을 이용해 JWT를 만들고 저장
+        String accessToken = jwtTokenProvider.createToken(email);
+
+        // LoginResponse에 넣기
+        LoginResponse loginResponse = new LoginResponse(accessToken);
+
+        // 반환
+        return loginResponse;
+
 
     }
 

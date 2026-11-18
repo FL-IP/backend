@@ -1,11 +1,13 @@
 package com.exmple.fiip_backend.auth.jwt;
 
+import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import javax.crypto.SecretKey;
+import java.util.Date;
 
 
 //JWT토큰을 만들고 검사
@@ -16,8 +18,8 @@ public class JwtTokenProvider {
 
     public JwtTokenProvider(
             // @Value - 스프링 설정값을 가저옴(jwt.expiration=3600000 이런거)
-            @Value("${{jwt.secret}") String secret, // 등록한 비빌키가 secret
-            @Value("${jwt.expiation}") long expiration // 등록한 비밀키가 expiration
+            @Value("${jwt.secret}") String secret, // 등록한 비빌키가 secret
+            @Value("${jwt.expiration}") long expiration // 등록한 비밀키가 expiration
     ) {
 
 
@@ -32,5 +34,25 @@ public class JwtTokenProvider {
 
         this.key = createdKey;
         this.expiration = expiration;
+    }
+
+    //회원 이메일을 받아서 JWT문자열을 만들어 반환
+    public String createToken(String email) { // 이메일 받기
+
+        Date createdAt = new Date(); // 시간을 가저와 저장
+
+        long expirationTime = createdAt.getTime() // 현제 시간을 밀리초로
+                + expiration; // 설정한 유효시간
+
+        Date expiresAt = new Date(expirationTime); // 개산한 밀리초 시간을 Date형태로 변환
+
+        String token = Jwts.builder() // jwt토큰 만들기
+                .subject(email) // 이메일로 주인
+                .issuedAt(createdAt) // 언제 생성
+                .expiration(expiresAt) // 언제 만료
+                .signWith(key) // jwt에 서명(진짜인지 가짜인지 확인)
+                .compact(); // JWT 문자열로 완성
+
+        return token; // 호출한 곳에 돌려줌
     }
 }
