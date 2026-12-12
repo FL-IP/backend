@@ -1,5 +1,7 @@
 package com.exmple.fiip_backend.auth.jwt;
 
+import io.jsonwebtoken.Claims;
+import io.jsonwebtoken.JwtException;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
@@ -54,5 +56,34 @@ public class JwtTokenProvider {
                 .compact(); // JWT 문자열로 완성
 
         return token; // 호출한 곳에 돌려줌
+    }
+
+
+    public boolean validateToken(String token) { //검사할 Jvt를 받음
+
+        // 시도
+        try {
+            Jwts.parser() // 검사할 도구
+                    .verifyWith(key) // key로 서명 검사
+                    .build() // 검사 도구
+                    .parseSignedClaims(token); // 검사
+
+            return true; // 맏으면 true
+        } catch (JwtException | IllegalArgumentException e) { // 가짜면 false
+            return false;
+        }
+    }
+
+    public String getEmail(String token) {
+
+        Claims claims = Jwts.parser()
+                .verifyWith(key)
+                .build()
+                .parseSignedClaims(token)
+                .getPayload();
+
+        String email = claims.getSubject();
+
+        return email;
     }
 }
