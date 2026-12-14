@@ -1,15 +1,16 @@
 package com.exmple.fiip_backend.user.controller;
 
 import com.exmple.fiip_backend.user.dto.MemberResponse;
+import com.exmple.fiip_backend.user.dto.PlaylistSummary;
 import com.exmple.fiip_backend.user.dto.SignupRequest;
 import com.exmple.fiip_backend.user.service.MemberService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController // json요청과 응답 처리
 @RequestMapping("/users") // 기본 주소 설정
@@ -24,5 +25,12 @@ public class MemberController {
     // 회원가입 요청을 받아 처리 -> 201상태로 반환
     public ResponseEntity<MemberResponse> signup(@RequestBody SignupRequest request) {
         return ResponseEntity.status(HttpStatus.CREATED).body(memberService.signup(request));
+    }
+
+    @GetMapping("me/playlists/created") // 주소설정
+    public List<PlaylistSummary> getCreatedPlaylists (
+            @AuthenticationPrincipal String email // 이메일을 넣어준다
+    ) {
+        return memberService.getCreatedPlaylists(email); // 아까 만든 서비스 메서드에 이메일을 넘김
     }
 }
