@@ -3,14 +3,12 @@ package com.exmple.fiip_backend.auth.controller;
 
 import com.exmple.fiip_backend.auth.dto.LoginRequest;
 import com.exmple.fiip_backend.auth.service.AuthService;
+import com.exmple.fiip_backend.auth.service.LoginException;
 import com.exmple.fiip_backend.user.dto.MemberResponse;
 import com.exmple.fiip_backend.auth.dto.LoginResponse;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 // API요청을 받는 컨트롤러로 등록
 @RestController
@@ -46,5 +44,21 @@ public class AuthController {
 //
 //
 //        return httpReponse;
+    }
+
+    @PostMapping("/logout") // logout메서드를 실행
+    public ResponseEntity<Void> logout( // ResponseEntity : http응답을 받는 타입 , vode는 비운다는뜻
+            @RequestHeader // 헤더 값을 읽어서 authorization에 넣어줌
+                    (value = "Authorization", required = false) String authorization
+    ) {
+        // 헤더가 없거나 값이 Bearer로 시작하지 않으면
+        if (authorization == null || !authorization.startsWith("Bearer ")) {
+            throw new LoginException("유효하지 않은 토큰입니다. ");
+        }
+
+        String token = authorization.substring("Bearer ".length()); // berer을 떼고 abc123만 톸ㄴ에 담는다
+        authService.logout(token); // 토큰을 넘긴다
+
+        return ResponseEntity.noContent().build(); // 로그인 성공 응답을 보내는 줄
     }
 }

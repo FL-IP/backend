@@ -1,5 +1,7 @@
 package com.exmple.fiip_backend.auth.jwt;
 
+import com.exmple.fiip_backend.auth.repository.RevokedTokenRepository;
+import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.JwtException;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
@@ -20,8 +22,15 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     // 생성자가 받은 JwttokenPrivider를 필터 안에 저장
     public final JwtTokenProvider jwtTokenProvider;
 
-    public JwtAuthenticationFilter(JwtTokenProvider jwtTokenProvider) {
+    private final RevokedTokenRepository revokedTokenRepository; // 객체를 담을 필드선언
+
+    //생성자
+    public JwtAuthenticationFilter(
+            JwtTokenProvider jwtTokenProvider,
+            RevokedTokenRepository revokedTokenRepository
+    ) {
         this.jwtTokenProvider = jwtTokenProvider;
+        this.revokedTokenRepository = revokedTokenRepository;
     }
 
     @Override
@@ -41,9 +50,12 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         String token = authorization.substring(7); // 7칸 이후로 beaarer~
 
         try {
-            String email = jwtTokenProvider.getEmail(token);// 이메일 등록
-            // 만약 이메일이 없거나, 공백이 없다면
-            if (email!=null && !email.isBlank()) {
+            Claims claims = jwtTokenProvider.getVerifiedClanims(token); // 토큰을 검증, 그 안의 정보 담기
+            String email = claims.getSubject(); // 이메일만
+            String tokenId = claims.getId(); // 고유 ID를 꺼내서 token에 담는다
+
+            // 만약 이메일이 없거나, 공백이 없다면 && 토큰아이디가 없거나 비어 있거나 패기 기록이 없ㄷ면
+            if (email!=null && !email.isBlank() && tokenId != null && !tokenId.isBlank() && !revokedTokenRepository.existsById(tokenId)) {
                 // 인증 정보 객체 만들기
                 UsernamePasswordAuthenticationToken authenticationFilter =
                         UsernamePasswordAuthenticationToken.authenticated(email, null, List.of());

@@ -10,6 +10,7 @@ import org.springframework.stereotype.Component;
 
 import javax.crypto.SecretKey;
 import java.util.Date;
+import java.util.UUID;
 
 
 //JWT토큰을 만들고 검사
@@ -50,6 +51,7 @@ public class JwtTokenProvider {
 
         String token = Jwts.builder() // jwt토큰 만들기
                 .subject(email) // 이메일로 주인
+                .id(UUID.randomUUID().toString()) // 누구의 토큰인지, 발급한 토큰 중 어느 것인지
                 .issuedAt(createdAt) // 언제 생성
                 .expiration(expiresAt) // 언제 만료
                 .signWith(key) // jwt에 서명(진짜인지 가짜인지 확인)
@@ -74,16 +76,18 @@ public class JwtTokenProvider {
         }
     }
 
-    public String getEmail(String token) {
 
-        Claims claims = Jwts.parser()
+    public String getEmail(String token) {
+        return getVerifiedClanims(token) // 검증에 쓸 키를 설정, 서명, 만료 시간 확인
+                .getSubject(); //Claims를 꺼냄
+
+    }
+
+    public Claims getVerifiedClanims(String  token) {
+        return Jwts.parser()
                 .verifyWith(key)
                 .build()
                 .parseSignedClaims(token)
                 .getPayload();
-
-        String email = claims.getSubject();
-
-        return email;
     }
 }
