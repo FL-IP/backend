@@ -42,6 +42,11 @@ public class MemberController {
         return memberService.archiveSharedPlaylist(email, request.shareToken());
     }
 
+    @GetMapping("/me/playlists/saved")
+    public List<PlaylistSummary> getSavedPlaylists(@AuthenticationPrincipal String email) {
+        return memberService.getSavedPlaylists(email);
+    }
+
     public record ArchivePlaylistRequest(String shareToken) {
     }
 }

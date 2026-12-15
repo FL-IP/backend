@@ -107,6 +107,19 @@ public class MemberService {
         return PlaylistSummary.from(playlist);
     }
 
+    public List<PlaylistSummary> getSavedPlaylists(String email) {
+        if (!StringUtils.hasText(email)) {
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "로그인이 필요합니다.");
+        }
+
+        Member member = memberRepository.findByEmail(email)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "회원을 찾을 수 없습니다."));
+
+        return savedPlaylistRepository.findSavedPlaylistsByMemberId(member.getId()).stream()
+                .map(PlaylistSummary::from)
+                .toList();
+    }
+
     // 회원가입 필수값이 비어있는지
     private void validate(SignupRequest request) {
         if (request == null
