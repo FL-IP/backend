@@ -36,4 +36,13 @@ public class PlayerThemeService {
         return savedMember.getCurrentTheme(); //호출한 곳에 테마를 돌려준다
     }
 
+    public String getCurrentTheme(String email) { // 이메일로 회원을 찾고 테마를 저장
+        Member member = memberRepository.findByEmail(email) // 이메일로 회원을 찾음
+                .orElseThrow(() -> new ResponseStatusException( // 비어있으면
+                        HttpStatus.NOT_FOUND, "회원을 찾을 수 없습니다" // 출력
+                ));
+
+        return member.getCurrentTheme(); // 테마를 돌려줌
+    }
+
 }
