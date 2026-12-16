@@ -40,7 +40,7 @@ public class JwtTokenProvider {
     }
 
     //회원 이메일을 받아서 JWT문자열을 만들어 반환
-    public String createToken(String email) { // 이메일 받기
+    public String createToken(String email, Long memberId) { // 이메일 받기
 
         Date createdAt = new Date(); // 시간을 가저와 저장
 
@@ -51,6 +51,7 @@ public class JwtTokenProvider {
 
         String token = Jwts.builder() // jwt토큰 만들기
                 .subject(email) // 이메일로 주인
+                .claim("memberId", memberId) // JWT안에 회원의 DB번호 넣깆
                 .id(UUID.randomUUID().toString()) // 누구의 토큰인지, 발급한 토큰 중 어느 것인지
                 .issuedAt(createdAt) // 언제 생성
                 .expiration(expiresAt) // 언제 만료

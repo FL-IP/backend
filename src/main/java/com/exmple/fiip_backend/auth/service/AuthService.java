@@ -59,7 +59,8 @@ public class AuthService {
         String email = member.getEmail();
 
         // 이메일을 이용해 JWT를 만들고 저장
-        String accessToken = jwtTokenProvider.createToken(email);
+        String accessToken = jwtTokenProvider.createToken(email, member.getId());
+
 
         // LoginResponse에 넣기
         LoginResponse loginResponse = new LoginResponse(accessToken);

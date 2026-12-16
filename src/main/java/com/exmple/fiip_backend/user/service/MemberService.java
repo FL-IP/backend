@@ -37,6 +37,12 @@ public class MemberService {
         //memberReponse 객체를 반환
     }
 
+
+    // 회원 삭제
+    public void deletMember(Long memberId) {
+        memberRepository.deleteById(memberId);
+    }
+
     // 회원가입 필수값이 비어있는지
     private void validate(SignupRequest request) {
         if (request == null

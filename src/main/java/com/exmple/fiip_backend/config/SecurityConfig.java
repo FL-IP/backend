@@ -3,6 +3,7 @@ package com.exmple.fiip_backend.config;
 import com.exmple.fiip_backend.auth.jwt.JwtAuthenticationFilter;
 import com.exmple.fiip_backend.auth.jwt.JwtTokenProvider;
 import com.exmple.fiip_backend.auth.repository.RevokedTokenRepository;
+import com.exmple.fiip_backend.user.repository.MemberRepository;
 import jakarta.servlet.DispatcherType;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -21,8 +22,8 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(
             HttpSecurity http, // 실행될 때 받는거
             JwtTokenProvider jwtTokenProvider,
-            RevokedTokenRepository revokedTokenRepository
-    ) throws  Exception { //throws  Exception : 예외가 생기면 호출한 쪽으로 전달
+            RevokedTokenRepository revokedTokenRepository,
+            MemberRepository memberRepository) throws  Exception { //throws  Exception : 예외가 생기면 호출한 쪽으로 전달
         http
                 .csrf(csrf -> csrf.disable()) // csrf보호를 끈다
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)) // 로그인 상테를 저장하거나 세션에서 꺼내지 못하게 함
@@ -39,7 +40,7 @@ public class SecurityConfig {
                 );
 
         http.addFilterBefore(
-                new JwtAuthenticationFilter(jwtTokenProvider, revokedTokenRepository), // 추가할 필터를 만든다
+                new JwtAuthenticationFilter(jwtTokenProvider, revokedTokenRepository, memberRepository), // 추가할 필터를 만든다
                 UsernamePasswordAuthenticationFilter.class // 어디 앞에 넣을지 기준
         );
         return http.build();

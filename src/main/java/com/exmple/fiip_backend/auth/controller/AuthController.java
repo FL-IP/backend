@@ -6,8 +6,11 @@ import com.exmple.fiip_backend.auth.service.AuthService;
 import com.exmple.fiip_backend.auth.service.LoginException;
 import com.exmple.fiip_backend.user.dto.MemberResponse;
 import com.exmple.fiip_backend.auth.dto.LoginResponse;
+import com.exmple.fiip_backend.user.service.MemberService;
+import org.apache.coyote.Response;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.CurrentSecurityContext;
 import org.springframework.web.bind.annotation.*;
 
 // API요청을 받는 컨트롤러로 등록
@@ -19,10 +22,12 @@ public class AuthController {
     // 실제 로그인 처리를 담당하는 서비스
     //AuthService를 사용하기 위해
     private final AuthService authService;
+    private final MemberService memberService;
 
     // 생성자
-    public AuthController(AuthService authService) {
+    public AuthController(AuthService authService, MemberService memberService) {
         this.authService = authService;
+        this.memberService = memberService;
     }
 
     //post방식으로 /login요청 받기
@@ -61,4 +66,6 @@ public class AuthController {
 
         return ResponseEntity.noContent().build(); // 로그인 성공 응답을 보내는 줄
     }
+
+
 }
