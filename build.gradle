@@ -31,7 +31,10 @@ dependencies {
     testCompileOnly 'org.projectlombok:lombok'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
     testAnnotationProcessor 'org.projectlombok:lombok'
-    implementation 'org.springframework.security:spring-security-crypto'
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+    implementation 'io.jsonwebtoken:jjwt-api:0.13.0' // jct토큰을 만듬
+    runtimeOnly 'io.jsonwebtoken:jjwt-impl:0.13.0' // jwt기능을 실행
+    runtimeOnly 'io.jsonwebtoken:jjwt-jackson:0.13.0' // jwt와 json을 서로 반환
 }
 
 tasks.named('test') {
