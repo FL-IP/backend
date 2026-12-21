@@ -1,6 +1,8 @@
 package com.exmple.fiip_backend.player.controller;
 
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import com.exmple.fiip_backend.player.service.PlayerThemeService;
 import com.exmple.fiip_backend.user.domain.Member;
 import com.exmple.fiip_backend.user.repository.MemberRepository;
@@ -12,6 +14,7 @@ import org.springframework.web.server.ResponseStatusException;
 
 // 컨트롤러 : 프론트가 보낸 요청을 받아서, 필요한 값을 서비스에 넘기고, 결과를 표시
 
+@Tag(name = "플레이어 테마", description = "플레이어 테마 조회 / 변경 API")
 @RestController // 이 클래스를 API요청을 받는 컨트롤러
 @RequestMapping("/api/player") // 이 컨트롤러의 공통 주소
 @RequiredArgsConstructor // playerThemeService을 받는 생성자를 만듬
@@ -27,6 +30,7 @@ public class PlayerThemeController {
 
     // PATCH : 이미 있는 데이터의 일부를 바꾸는 요청
 
+    @Operation(summary = "플레이어 테마 변경", description = "로그인한 회원의 플레이어 테마를 변경합니다.")
     @PatchMapping("/theme") // PATCH요청이 /theme로 오면 아레 메서드 실행
     public ThemeRespone changeTheme(
             // 현재 로그인한 사용자의 정보를 넣는다
@@ -43,6 +47,7 @@ public class PlayerThemeController {
 
     }
 
+    @Operation(summary = "현재 플레이어 테마 조회", description = "로그인한 회원에게 저장된 플레이어 테마를 조회합니다.")
     @GetMapping("/theme") // 요청이 오면 이 메서드 실행
     public ThemeRespone getCurrentTheme(
             @AuthenticationPrincipal String email // 로그인한 회원의 이메일을 받는다
