@@ -1,11 +1,16 @@
 package com.exmple.fiip_backend.user.controller;
 
 import com.exmple.fiip_backend.user.dto.MemberResponse;
+import com.exmple.fiip_backend.user.dto.PlaylistSummary;
 import com.exmple.fiip_backend.user.dto.SignupRequest;
 import com.exmple.fiip_backend.user.service.MemberService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 import org.springframework.security.core.annotation.CurrentSecurityContext;
 import org.springframework.web.bind.annotation.*;
 
@@ -24,6 +29,28 @@ public class MemberController {
         return ResponseEntity.status(HttpStatus.CREATED).body(memberService.signup(request));
     }
 
+    @GetMapping("me/playlists/created") // 주소설정
+    public List<PlaylistSummary> getCreatedPlaylists (
+            @AuthenticationPrincipal String email // 이메일을 넣어준다
+    ) {
+        return memberService.getCreatedPlaylists(email); // 아까 만든 서비스 메서드에 이메일을 넘김
+    }
+
+    @PostMapping("/me/playlists/archive")
+    public PlaylistSummary archiveSharedPlaylist(
+            @AuthenticationPrincipal String email,
+            @RequestBody ArchivePlaylistRequest request
+    ) {
+        return memberService.archiveSharedPlaylist(email, request.shareToken());
+    }
+
+    @GetMapping("/me/playlists/saved")
+    public List<PlaylistSummary> getSavedPlaylists(@AuthenticationPrincipal String email) {
+        return memberService.getSavedPlaylists(email);
+    }
+
+    public record ArchivePlaylistRequest(String shareToken) {
+    }
     @DeleteMapping("/me") // user/me를 요청하면
     public ResponseEntity<Void> // 반환 타입
     deleteMember (

@@ -61,7 +61,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             Long memberId = claims.get("memberId", Long.class); // JWT에서 회원 번호를 꺼냄
 
             // 만약 이메일이 없거나, 공백이 없다면 && 토큰아이디가 없거나 비어 있거나, 번호와 이메일이 같은지확인 패기 기록이 없ㄷ면
-            if (email!=null && !email.isBlank() && !memberRepository.existsByIdAndEmail(memberId, email) && tokenId != null && !tokenId.isBlank() && !revokedTokenRepository.existsById(tokenId)) {
+            if (email!=null && !email.isBlank() && memberId != null && memberRepository.existsByIdAndEmail(memberId, email) && tokenId != null && !tokenId.isBlank() && !revokedTokenRepository.existsById(tokenId)) {
                 // 인증 정보 객체 만들기
                 UsernamePasswordAuthenticationToken authenticationFilter =
                         UsernamePasswordAuthenticationToken.authenticated(email, null, List.of());
