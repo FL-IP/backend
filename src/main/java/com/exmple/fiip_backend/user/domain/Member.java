@@ -44,4 +44,8 @@ public class Member {
         this.pw = pw;
         this.name = name;
     }
+
+    public void changeTheme(String currentTheme) {
+        this.currentTheme = currentTheme; // 레트로 테마
+    }
 }
