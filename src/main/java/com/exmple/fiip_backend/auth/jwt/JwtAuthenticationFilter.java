@@ -1,6 +1,7 @@
 package com.exmple.fiip_backend.auth.jwt;
 
 import com.exmple.fiip_backend.auth.repository.RevokedTokenRepository;
+import com.exmple.fiip_backend.user.repository.MemberRepository;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.JwtException;
 import jakarta.servlet.FilterChain;
@@ -24,13 +25,17 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
     private final RevokedTokenRepository revokedTokenRepository; // 객체를 담을 필드선언
 
+    private final MemberRepository memberRepository; // DB를 조회할 때 ㅏ용할 저장소
+
     //생성자
     public JwtAuthenticationFilter(
             JwtTokenProvider jwtTokenProvider,
-            RevokedTokenRepository revokedTokenRepository
+            RevokedTokenRepository revokedTokenRepository,
+            MemberRepository memberRepository
     ) {
         this.jwtTokenProvider = jwtTokenProvider;
         this.revokedTokenRepository = revokedTokenRepository;
+        this.memberRepository = memberRepository;
     }
 
     @Override
@@ -53,12 +58,14 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             Claims claims = jwtTokenProvider.getVerifiedClanims(token); // 토큰을 검증, 그 안의 정보 담기
             String email = claims.getSubject(); // 이메일만
             String tokenId = claims.getId(); // 고유 ID를 꺼내서 token에 담는다
+            Long memberId = claims.get("memberId", Long.class); // JWT에서 회원 번호를 꺼냄
 
-            // 만약 이메일이 없거나, 공백이 없다면 && 토큰아이디가 없거나 비어 있거나 패기 기록이 없ㄷ면
-            if (email!=null && !email.isBlank() && tokenId != null && !tokenId.isBlank() && !revokedTokenRepository.existsById(tokenId)) {
+            // 만약 이메일이 없거나, 공백이 없다면 && 토큰아이디가 없거나 비어 있거나, 번호와 이메일이 같은지확인 패기 기록이 없ㄷ면
+            if (email!=null && !email.isBlank() && !memberRepository.existsByIdAndEmail(memberId, email) && tokenId != null && !tokenId.isBlank() && !revokedTokenRepository.existsById(tokenId)) {
                 // 인증 정보 객체 만들기
                 UsernamePasswordAuthenticationToken authenticationFilter =
                         UsernamePasswordAuthenticationToken.authenticated(email, null, List.of());
+                authenticationFilter.setDetails(memberId); // 회원 번호를 인증 정보에 같이 담아 둔다
 
                 SecurityContext context = SecurityContextHolder.createEmptyContext(); // 빈 context객체를 만듬
                 context.setAuthentication(authenticationFilter); // 사용자 인증 정보를 넣는다

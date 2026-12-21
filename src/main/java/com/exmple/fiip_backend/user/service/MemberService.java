@@ -118,6 +118,10 @@ public class MemberService {
         return savedPlaylistRepository.findSavedPlaylistsByMemberId(member.getId()).stream()
                 .map(PlaylistSummary::from)
                 .toList();
+
+    // 회원 삭제
+    public void deletMember(Long memberId) {
+        memberRepository.deleteById(memberId);
     }
 
     // 회원가입 필수값이 비어있는지
