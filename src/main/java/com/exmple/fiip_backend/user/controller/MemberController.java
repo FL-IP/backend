@@ -1,5 +1,7 @@
 package com.exmple.fiip_backend.user.controller;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import com.exmple.fiip_backend.user.dto.MemberResponse;
 import com.exmple.fiip_backend.user.dto.PlaylistSummary;
 import com.exmple.fiip_backend.user.dto.SignupRequest;
@@ -14,6 +16,7 @@ import java.util.List;
 import org.springframework.security.core.annotation.CurrentSecurityContext;
 import org.springframework.web.bind.annotation.*;
 
+@Tag(name = "회원", description = "회원가입, 내 플레이리스트, 회원 탈퇴 API")
 @RestController // json요청과 응답 처리
 @RequestMapping("/users") // 기본 주소 설정
 @RequiredArgsConstructor // 몰라
@@ -22,6 +25,7 @@ public class MemberController {
     //Memberservice를 사용하기 위해
     private final MemberService memberService;
 
+    @Operation(summary = "회원가입", description = "새 회원을 등록합니다. 성공 시 201을 반환합니다.")
     @PostMapping("/signup") // 주소 설정
     // 두 주소 합하면 /users/signup
     // 회원가입 요청을 받아 처리 -> 201상태로 반환
@@ -29,6 +33,7 @@ public class MemberController {
         return ResponseEntity.status(HttpStatus.CREATED).body(memberService.signup(request));
     }
 
+    @Operation(summary = "내가 만든 플레이리스트 조회", description = "로그인한 회원이 만든 플레이리스트 목록을 조회합니다.")
     @GetMapping("me/playlists/created") // 주소설정
     public List<PlaylistSummary> getCreatedPlaylists (
             @AuthenticationPrincipal String email // 이메일을 넣어준다
@@ -36,6 +41,7 @@ public class MemberController {
         return memberService.getCreatedPlaylists(email); // 아까 만든 서비스 메서드에 이메일을 넘김
     }
 
+    @Operation(summary = "공유받은 플레이리스트 보관", description = "공유 토큰(shareToken)으로 받은 플레이리스트를 내 보관함에 저장합니다.")
     @PostMapping("/me/playlists/archive")
     public PlaylistSummary archiveSharedPlaylist(
             @AuthenticationPrincipal String email,
@@ -44,6 +50,7 @@ public class MemberController {
         return memberService.archiveSharedPlaylist(email, request.shareToken());
     }
 
+    @Operation(summary = "보관한 플레이리스트 조회", description = "로그인한 회원이 보관한 플레이리스트 목록을 조회합니다.")
     @GetMapping("/me/playlists/saved")
     public List<PlaylistSummary> getSavedPlaylists(@AuthenticationPrincipal String email) {
         return memberService.getSavedPlaylists(email);
@@ -51,6 +58,7 @@ public class MemberController {
 
     public record ArchivePlaylistRequest(String shareToken) {
     }
+    @Operation(summary = "회원 탈퇴", description = "로그인한 회원을 탈퇴 처리합니다. 성공 시 204를 반환합니다.")
     @DeleteMapping("/me") // user/me를 요청하면
     public ResponseEntity<Void> // 반환 타입
     deleteMember (
