@@ -33,4 +33,15 @@ public class MemberController {
     ) {
         return memberService.getCreatedPlaylists(email); // 아까 만든 서비스 메서드에 이메일을 넘김
     }
+
+    @PostMapping("/me/playlists/archive")
+    public PlaylistSummary archiveSharedPlaylist(
+            @AuthenticationPrincipal String email,
+            @RequestBody ArchivePlaylistRequest request
+    ) {
+        return memberService.archiveSharedPlaylist(email, request.shareToken());
+    }
+
+    public record ArchivePlaylistRequest(String shareToken) {
+    }
 }
