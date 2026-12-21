@@ -2,12 +2,13 @@ package com.exmple.fiip_backend.player.controller;
 
 
 import com.exmple.fiip_backend.player.service.PlayerThemeService;
+import com.exmple.fiip_backend.user.domain.Member;
+import com.exmple.fiip_backend.user.repository.MemberRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
-import org.springframework.web.bind.annotation.PatchMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 
 // 컨트롤러 : 프론트가 보낸 요청을 받아서, 필요한 값을 서비스에 넘기고, 결과를 표시
 
@@ -21,6 +22,7 @@ public class PlayerThemeController {
 //    }
 
     private final PlayerThemeService playerThemeService; // 서비스 객체를 담아둘 공간
+    private final MemberRepository memberRepository;
 
 
     // PATCH : 이미 있는 데이터의 일부를 바꾸는 요청
@@ -36,14 +38,23 @@ public class PlayerThemeController {
         return new ThemeRespone(savedTheme); // 돌려준다
     }
 
-
-    // 프론트에서 들어온 값을 받는다
-    public record ThemeRequest(String currentTheme) {
+    // 돌려줄 값을 받는다ㅏ
+    public record ThemeRespone(String currentTheme) {
 
     }
 
-    // 돌려줄 값을 받는다ㅏ
-    public record ThemeRespone(String currentTheme) {
+    @GetMapping("/theme") // 요청이 오면 이 메서드 실행
+    public ThemeRespone getCurrentTheme(
+            @AuthenticationPrincipal String email // 로그인한 회원의 이메일을 받는다
+    ) {
+        String currentTheme = playerThemeService.getCurrentTheme(email); // 회원의 저장되 테마를 찾는다
+
+        return new ThemeRespone(currentTheme); //반환ㄴㅁ해준다
+    }
+
+
+    // 프론트에서 들어온 값을 받는다
+    public record ThemeRequest(String currentTheme) {
 
     }
 
