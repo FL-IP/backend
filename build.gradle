@@ -35,6 +35,7 @@ dependencies {
     implementation 'io.jsonwebtoken:jjwt-api:0.13.0' // jct토큰을 만듬
     runtimeOnly 'io.jsonwebtoken:jjwt-impl:0.13.0' // jwt기능을 실행
     runtimeOnly 'io.jsonwebtoken:jjwt-jackson:0.13.0' // jwt와 json을 서로 반환
+    implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:3.2.1' // 스웨거
 }
 
 tasks.named('test') {
