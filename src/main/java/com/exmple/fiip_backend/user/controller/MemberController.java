@@ -50,6 +50,7 @@ public class MemberController {
     }
 
     public record ArchivePlaylistRequest(String shareToken) {
+    }
     @DeleteMapping("/me") // user/me를 요청하면
     public ResponseEntity<Void> // 반환 타입
     deleteMember (
