@@ -1,6 +1,8 @@
 package com.exmple.fiip_backend.auth.controller;
 
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import com.exmple.fiip_backend.auth.dto.LoginRequest;
 import com.exmple.fiip_backend.auth.service.AuthService;
 import com.exmple.fiip_backend.auth.service.LoginException;
@@ -14,6 +16,7 @@ import org.springframework.security.core.annotation.CurrentSecurityContext;
 import org.springframework.web.bind.annotation.*;
 
 // API요청을 받는 컨트롤러로 등록
+@Tag(name = "인증", description = "로그인 / 로그아웃 API")
 @RestController
 //이 컨트롤러의 주소 등록
 @RequestMapping("/auth")
@@ -31,6 +34,7 @@ public class AuthController {
     }
 
     //post방식으로 /login요청 받기
+    @Operation(summary = "로그인", description = "이메일과 비밀번호로 로그인하고 토큰을 발급받습니다.")
     @PostMapping("/login")
     // 프론트가 보낸 JSON을 LoginRequest객체로 바꿔줌
     public ResponseEntity<LoginResponse> login(@RequestBody LoginRequest request) {
@@ -51,6 +55,7 @@ public class AuthController {
 //        return httpReponse;
     }
 
+    @Operation(summary = "로그아웃", description = "Authorization 헤더의 Bearer 토큰으로 로그아웃합니다. 성공 시 204를 반환합니다.")
     @PostMapping("/logout") // logout메서드를 실행
     public ResponseEntity<Void> logout( // ResponseEntity : http응답을 받는 타입 , vode는 비운다는뜻
             @RequestHeader // 헤더 값을 읽어서 authorization에 넣어줌

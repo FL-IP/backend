@@ -5,6 +5,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import java.util.List;
+import java.util.Optional;
 
 public interface SongRepo extends JpaRepository<Song, Long> {
 
@@ -19,4 +20,6 @@ public interface SongRepo extends JpaRepository<Song, Long> {
             "WHERE st.tag IN (:genres) " +
             "ORDER BY RAND() LIMIT :limit", nativeQuery = true)
     List<Song> findRandomByGenres(@Param("genres") List<String> genres, @Param("limit") int limit);
+
+    Optional<Song> findByItunesTrackId(Long itunesTrackId);
 }
