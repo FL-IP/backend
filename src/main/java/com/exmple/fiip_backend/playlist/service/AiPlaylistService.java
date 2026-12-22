@@ -1,5 +1,6 @@
 package com.exmple.fiip_backend.playlist.service;
 
+import com.exmple.fiip_backend.itunes.service.ItunesService;
 import com.exmple.fiip_backend.playlist.dto.AiPlaylistDto;
 import com.exmple.fiip_backend.playlist.dto.AiReq;
 import com.exmple.fiip_backend.playlist.dto.SongDto;
@@ -23,12 +24,14 @@ public class AiPlaylistService {
     private final PlaylistRepo playlistRepo;
     private final SongRepo songRepo;
     private final ShareService shareService;
+    private final ItunesService itunesService;
     private static final int FREE_USER_LIMIT = 3;
 
-    public AiPlaylistService(PlaylistRepo playlistRepo, SongRepo songRepo, ShareService shareService) {
+    public AiPlaylistService(PlaylistRepo playlistRepo, SongRepo songRepo, ShareService shareService, ItunesService itunesService) {
         this.playlistRepo = playlistRepo;
         this.songRepo = songRepo;
         this.shareService = shareService;
+        this.itunesService = itunesService;
     }
 
     public AiPlaylistDto generateAiPlaylist(AiReq req) {
@@ -44,7 +47,10 @@ public class AiPlaylistService {
         // favoriteGenres 반영 및 DB 연동
         List<Song> recommendedSongs;
         if (req.getFavoriteGenres() != null && !req.getFavoriteGenres().isEmpty()) {
-            recommendedSongs = songRepo.findRandomByGenres(req.getFavoriteGenres(), 5);
+            recommendedSongs = itunesService.findOrSaveByGenres(req.getFavoriteGenres(), 5);
+            if (recommendedSongs.isEmpty()) {
+                recommendedSongs = songRepo.findRandomByGenres(req.getFavoriteGenres(), 5);
+            }
         } else {
             recommendedSongs = songRepo.findAll().stream().limit(5).toList();
         }
