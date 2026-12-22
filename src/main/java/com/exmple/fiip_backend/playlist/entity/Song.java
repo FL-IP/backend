@@ -21,6 +21,10 @@ public class Song {
     @Column(name = "tag")
     private List<String> tags = new ArrayList<>();
 
+    @Column(unique = true)
+    private Long itunesTrackId;
+    private String artworkUrl;
+
     protected Song() {}
 
     public Song(String title, String artist, String audioUrl, List<String> tags) {
@@ -30,9 +34,20 @@ public class Song {
         this.tags = tags;
     }
 
+    public Song(Long itunesTrackId, String title, String artist, String audioUrl, String artworkUrl, List<String> tags) {
+        this.itunesTrackId = itunesTrackId;
+        this.title = title;
+        this.artist = artist;
+        this.audioUrl = audioUrl;
+        this.artworkUrl = artworkUrl;
+        this.tags = tags;
+    }
+
     public Long getId() { return id; }
     public String getTitle() { return title; }
     public String getArtist() { return artist; }
     public String getAudioUrl() { return audioUrl; }
     public List<String> getTags() { return tags; }
+    public Long getItunesTrackId() { return itunesTrackId; }
+    public String getArtworkUrl() { return artworkUrl; }
 }
