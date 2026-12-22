@@ -5,6 +5,7 @@ import com.exmple.fiip_backend.auth.jwt.JwtTokenProvider;
 import com.exmple.fiip_backend.auth.repository.RevokedTokenRepository;
 import com.exmple.fiip_backend.user.repository.MemberRepository;
 import jakarta.servlet.DispatcherType;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -12,8 +13,10 @@ import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.web.cors.CorsConfiguration;
 
 import java.util.Dictionary;
+import java.util.List;
 
 @Configuration
 public class SecurityConfig {
@@ -21,10 +24,31 @@ public class SecurityConfig {
     @Bean // Spring이 이 메서드를 실행하게 한다
     public SecurityFilterChain securityFilterChain(
             HttpSecurity http, // 실행될 때 받는거
+            @Value("${FRONTEND_ORIGIN:}") String frontendOrigin,
             JwtTokenProvider jwtTokenProvider,
             RevokedTokenRepository revokedTokenRepository,
             MemberRepository memberRepository) throws  Exception { //throws  Exception : 예외가 생기면 호출한 쪽으로 전달
         http
+                .cors(cors -> cors.configurationSource(
+                        request -> {
+                            CorsConfiguration config = new CorsConfiguration();
+
+                            if (!frontendOrigin.isBlank()) {
+                                config.setAllowedOrigins(List.of(frontendOrigin));
+                            }
+
+                            config.setAllowedMethods(
+                                    List.of("GET", "POST", "PUT", "PATCH", "DELETE")
+                            );
+
+                            config.setAllowedHeaders(
+                                    List.of("Content-Type", "Authorization")
+                            );
+
+                            return config;
+                        }
+                ))
+
                 .csrf(csrf -> csrf.disable()) // csrf보호를 끈다
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)) // 로그인 상테를 저장하거나 세션에서 꺼내지 못하게 함
                 // 아래 접근 규치긍ㄹ 위에서부터 적용
