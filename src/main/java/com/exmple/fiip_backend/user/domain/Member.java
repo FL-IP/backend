@@ -35,6 +35,9 @@ public class Member {
     // 필수값, 최대50자
     private String name;
 
+    @Column(name = "profile_image_url", length = 500)
+    private String profileImageUrl;
+
     // 초기화
     public Member(String email, String nickname,
                   String currentTheme, String pw, String name) {
