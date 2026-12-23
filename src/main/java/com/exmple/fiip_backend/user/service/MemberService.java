@@ -10,6 +10,7 @@ import com.exmple.fiip_backend.user.domain.Member;
 import com.exmple.fiip_backend.user.domain.SavedPlaylist;
 import com.exmple.fiip_backend.user.dto.MemberResponse;
 import com.exmple.fiip_backend.user.dto.PlaylistSummary;
+import com.exmple.fiip_backend.user.dto.ProfileResponse;
 import com.exmple.fiip_backend.user.dto.SignupRequest;
 import com.exmple.fiip_backend.user.repository.MemberRepository;
 import com.exmple.fiip_backend.user.repository.SavedPlaylistRepository;
@@ -56,6 +57,19 @@ public class MemberService {
         );
         return MemberResponse.from(memberRepository.save(member));
         //memberReponse 객체를 반환
+    }
+
+    // 로그인한 회원의 이메일로 프로필 띄우는거ㅇ
+    public ProfileResponse getMyProfile(String email) {
+        // 회원을 찾는다
+        Member member = memberRepository.findByEmail(email)
+                // 만약 없으면 404
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "회원을 찾을 수 없습니다"
+                ));
+
+        // dto로 줌
+        return ProfileResponse.form(member);
     }
 
     public List<PlaylistSummary> getCreatedPlaylists(String email) {

@@ -1,5 +1,6 @@
 package com.exmple.fiip_backend.user.controller;
 
+import com.exmple.fiip_backend.user.dto.ProfileResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import com.exmple.fiip_backend.user.dto.MemberResponse;
@@ -31,6 +32,18 @@ public class MemberController {
     // 회원가입 요청을 받아 처리 -> 201상태로 반환
     public ResponseEntity<MemberResponse> signup(@RequestBody SignupRequest request) {
         return ResponseEntity.status(HttpStatus.CREATED).body(memberService.signup(request));
+    }
+
+    @Operation(summary = "내 프로필 조회",  description = "로그인한 회원의 프로필을 조회합니다")
+    //users/me 가 된다.
+    // 프론트한테 보냄
+    @GetMapping("/me")
+    public ProfileResponse getMyProfile(
+            // 이메일을 가저온다
+            @AuthenticationPrincipal String email
+    ) {
+        // 회원의 프로필 정보를 반환
+        return memberService.getMyProfile(email);
     }
 
     @Operation(summary = "내가 만든 플레이리스트 조회", description = "로그인한 회원이 만든 플레이리스트 목록을 조회합니다.")
