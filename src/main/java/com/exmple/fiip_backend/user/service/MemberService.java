@@ -8,12 +8,10 @@ import com.exmple.fiip_backend.share.repository.GuestRepo;
 import com.exmple.fiip_backend.share.repository.ShareRepo;
 import com.exmple.fiip_backend.user.domain.Member;
 import com.exmple.fiip_backend.user.domain.SavedPlaylist;
-import com.exmple.fiip_backend.user.dto.MemberResponse;
-import com.exmple.fiip_backend.user.dto.PlaylistSummary;
-import com.exmple.fiip_backend.user.dto.ProfileResponse;
-import com.exmple.fiip_backend.user.dto.SignupRequest;
+import com.exmple.fiip_backend.user.dto.*;
 import com.exmple.fiip_backend.user.repository.MemberRepository;
 import com.exmple.fiip_backend.user.repository.SavedPlaylistRepository;
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
@@ -71,6 +69,64 @@ public class MemberService {
         // dto로 줌
         return ProfileResponse.form(member);
     }
+
+
+    @Transactional // DB작업을 하나의 작업 단위로 묶어서 처리
+    public ProfileResponse updateMMyProfile(String email, ProfileUpdateRequest request) {
+
+        // 회원 찾고 없으면 404
+        Member member =
+                memberRepository.findByEmail(email)
+                        .orElseThrow(() -> new ResponseStatusException(
+                                HttpStatus.NOT_FOUND, "회원을 찾을 수 없습니다"
+                        ));
+
+
+        //만약 닉네임이 없는게 아니라면
+        if (request.nickname() != null) {
+            // 닉네임을 공식없이 넣는다
+            String nickname =
+                    request.nickname().strip();
+
+            // 만약 닉네임이 비어 있거나,  50자보다 닉네임이 길면
+            if (nickname.isBlank() || nickname.length() > 50){
+                // 400
+                throw new ResponseStatusException(
+                        HttpStatus.BAD_REQUEST, "닉네임은 50자 보다 적게 입력해주세요"
+                );
+            }
+
+            // 닉네임 설정
+            member.setNickname(nickname);
+        }
+
+        // 사용자가 이미지 초기화를 요청했다면
+        if (request.resetProfileImage()) {
+            member.setProfileImageUrl(null); // 비우기
+            //만약 이미지가 있으면
+        } else if (request.profileImageUrl() != null) {
+            // 공백제거해서 넣고
+            String imageUrl = request.profileImageUrl().strip();
+
+
+            // 만약이미지가 공백이거나 500자를 넘으면
+            if (imageUrl.isBlank() || imageUrl.length() > 500) {
+                // 400
+                throw new ResponseStatusException(
+                        HttpStatus.BAD_REQUEST, "잘못된 이미지 주소입니다"
+                );
+            }
+            // 세팅
+            member.setProfileImageUrl(imageUrl);
+        }
+        // dto로 반환
+        return ProfileResponse.form(member);
+    }
+
+
+
+
+
 
     public List<PlaylistSummary> getCreatedPlaylists(String email) {
         Member member = memberRepository.findByEmail(email) // 이메일로 찾은 member
