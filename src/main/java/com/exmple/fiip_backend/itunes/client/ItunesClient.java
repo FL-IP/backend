@@ -10,7 +10,7 @@ import java.util.List;
 public class ItunesClient {
 
     private static final String BASE_URL = "https://itunes.apple.com"; // 요청을 보낼 주소
-    private static final String COUNTRY = "KR";
+    private static final String COUNTRY = "US";
     private static final int MAX_LIMIT = 50; // 곡 개수를 50개로
 
     private final RestClient restClient; // 외부 서버에 HTTP요청을 보내고 응답을 받아옴
