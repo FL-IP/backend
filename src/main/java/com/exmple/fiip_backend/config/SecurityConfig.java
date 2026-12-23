@@ -24,25 +24,27 @@ public class SecurityConfig {
     @Bean // Spring이 이 메서드를 실행하게 한다
     public SecurityFilterChain securityFilterChain(
             HttpSecurity http, // 실행될 때 받는거
-            @Value("${FRONTEND_ORIGIN:}") String frontendOrigin,
+            @Value("${FRONTEND_ORIGIN:}") String frontendOrigin, // 프론트에 넣는다
             JwtTokenProvider jwtTokenProvider,
             RevokedTokenRepository revokedTokenRepository,
             MemberRepository memberRepository) throws  Exception { //throws  Exception : 예외가 생기면 호출한 쪽으로 전달
         http
+
                 .cors(cors -> cors.configurationSource(
                         request -> {
                             CorsConfiguration config = new CorsConfiguration();
 
+                            // 비어있거나, 공백이 아니면
                             if (!frontendOrigin.isBlank()) {
-                                config.setAllowedOrigins(List.of(frontendOrigin));
+                                config.setAllowedOrigins(List.of(frontendOrigin)); // 리스트에 프론트 주소 넣기
                             }
 
                             config.setAllowedMethods(
-                                    List.of("GET", "POST", "PUT", "PATCH", "DELETE")
+                                    List.of("GET", "POST", "PUT", "PATCH", "DELETE") // 허용할 요청 방식 설정
                             );
 
                             config.setAllowedHeaders(
-                                    List.of("Content-Type", "Authorization")
+                                    List.of("Content-Type", "Authorization") // 허용할 요청 헤더 설정
                             );
 
                             return config;
