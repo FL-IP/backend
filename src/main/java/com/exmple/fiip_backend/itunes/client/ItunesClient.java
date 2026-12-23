@@ -13,7 +13,7 @@ public class ItunesClient {
     private static final String COUNTRY = "US";
     private static final int MAX_LIMIT = 50; // 곡 개수를 50개로
 
-    private final RestClient restClient; // 외부 서버에 HTTP요청을 보내고 응답을 받아옴
+    private final RestClient restClient; // 외부 서버에 HTTP요청을 보내고 응답을 받아옴ㅁ
     private final JsonMapper jsonMapper; // JOSN데이터와 java객체를 서로 변환하는 객체
 
     public ItunesClient(JsonMapper jsonMapper) {

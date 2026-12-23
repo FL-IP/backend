@@ -1,6 +1,7 @@
 package com.exmple.fiip_backend.playlist.entity;
 
 import jakarta.persistence.*;
+import org.hibernate.annotations.ColumnDefault;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -16,6 +17,12 @@ public class Playlist {
     private Long userId;
     private String title;
 
+    @Column(name = "is_public", nullable = false)
+    @ColumnDefault("false")
+    private boolean publicPlaylist;
+
+    private String coverUrl;
+
     @ElementCollection
     @CollectionTable(name = "playlist_song_ids", joinColumns = @JoinColumn(name = "playlist_id"))
     @Column(name = "song_id")
@@ -30,6 +37,11 @@ public class Playlist {
         this.title = title;
         this.songIds = songIds;
         this.createdAt = LocalDateTime.now();
+    }
+
+    public void publish(String coverUrl) {
+        this.publicPlaylist = true;
+        this.coverUrl = coverUrl;
     }
 
     public Long getId() { return id; }
