@@ -38,6 +38,7 @@ public class Member {
     @Column(name = "profile_image_url", length = 500)
     private String profileImageUrl;
 
+
     // 초기화
     public Member(String email, String nickname,
                   String currentTheme, String pw, String name) {
@@ -46,6 +47,15 @@ public class Member {
         this.currentTheme = currentTheme;
         this.pw = pw;
         this.name = name;
+    }
+
+
+    public void setNickname(String nickname) {
+        this.nickname = nickname;
+    }
+
+    public void setProfileImageUrl(String profileImageUrl) {
+        this.profileImageUrl = profileImageUrl;
     }
 
     public void changeTheme(String currentTheme) {
