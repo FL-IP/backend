@@ -58,9 +58,15 @@ public class AiPlaylistService {
         List<Long> songIds = recommendedSongs.stream().map(Song::getId).toList();
 
         // 플레이리스트 저장
-        Playlist savedPlaylist = playlistRepo.save(
-                new Playlist(req.getUserId(), "AI 맞춤 취향 추천 리스트", songIds)
-        );
+        Playlist playlist = new Playlist(req.getUserId(), "AI 맞춤 취향 추천 리스트", songIds);
+        if (req.isPublicPlaylist()) {
+            String coverUrl = recommendedSongs.stream()
+                    .map(Song::getArtworkUrl)
+                    .filter(url -> url != null && !url.isBlank())
+                    .findFirst().orElse(null);
+            playlist.publish(coverUrl);
+        }
+        Playlist savedPlaylist = playlistRepo.save(playlist);
 
         // ShareService를 활용해 실제 DB에 저장되는 공유 URL 생성
         ShareReq shareReq = new ShareReq();
