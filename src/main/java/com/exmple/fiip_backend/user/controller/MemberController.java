@@ -76,6 +76,14 @@ public class MemberController {
         return memberService.getSavedPlaylists(email);
     }
 
+    @Operation(summary = "내가 공유한 플레이리스트 조회", description = "로그인한 회원의 플레이리스트를 최초 공유 시각 기준 최신순으로 조회합니다.")
+    @GetMapping("/me/playlists/shared")
+    public List<SharedPlaylistResponse> getSharedPlaylists(
+            @CurrentSecurityContext(expression = "authentication.details") Long memberId
+    ) {
+        return memberService.getSharedPlaylists(memberId);
+    }
+
     public record ArchivePlaylistRequest(String shareToken) {
     }
     @Operation(summary = "회원 탈퇴", description = "로그인한 회원을 탈퇴 처리합니다. 성공 시 204를 반환합니다.")

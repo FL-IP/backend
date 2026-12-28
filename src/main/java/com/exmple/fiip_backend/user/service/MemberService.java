@@ -11,6 +11,7 @@ import com.exmple.fiip_backend.user.domain.SavedPlaylist;
 import com.exmple.fiip_backend.user.dto.*;
 import com.exmple.fiip_backend.user.repository.MemberRepository;
 import com.exmple.fiip_backend.user.repository.SavedPlaylistRepository;
+import com.exmple.fiip_backend.user.repository.SharedPlaylistRepository;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.dao.DataIntegrityViolationException;
@@ -35,6 +36,7 @@ public class MemberService {
     private final ShareRepo shareRepo;
     private final GuestRepo guestRepo;
     private final SavedPlaylistRepository savedPlaylistRepository;
+    private final SharedPlaylistRepository sharedPlaylistRepository;
 
     // 회원가입 요청을 받아 처리
     public MemberResponse signup(SignupRequest request) {
@@ -188,6 +190,10 @@ public class MemberService {
         return savedPlaylistRepository.findSavedPlaylistsByMemberId(member.getId()).stream()
                 .map(PlaylistSummary::from)
                 .toList();
+    }
+
+    public List<SharedPlaylistResponse> getSharedPlaylists(Long memberId) {
+        return sharedPlaylistRepository.findSharedPlaylistsByMemberId(memberId);
     }
 
     // 회원 삭제

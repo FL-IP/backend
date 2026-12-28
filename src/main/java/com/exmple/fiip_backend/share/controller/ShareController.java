@@ -6,6 +6,7 @@ import com.exmple.fiip_backend.playlist.dto.SongDto;
 import com.exmple.fiip_backend.share.dto.ShareDto;
 import com.exmple.fiip_backend.share.dto.ShareReq;
 import com.exmple.fiip_backend.share.service.ShareService;
+import org.springframework.security.core.annotation.CurrentSecurityContext;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -23,8 +24,10 @@ public class ShareController {
 
     @Operation(summary = "공유 링크 생성", description = "플레이리스트 공유 링크를 생성합니다.")
     @PostMapping("/link")
-    public ShareDto createLink(@RequestBody ShareReq req) {
-        return shareService.createLink(req);
+    public ShareDto createLink(
+            @CurrentSecurityContext(expression = "authentication.details")
+            Long memberId, @RequestBody ShareReq req) {
+        return shareService.createLink(memberId, req);
     }
 
     // 토큰 기반 조회 API 추가
