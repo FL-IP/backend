@@ -1,11 +1,8 @@
 package com.exmple.fiip_backend.user.controller;
 
-import com.exmple.fiip_backend.user.dto.ProfileResponse;
+import com.exmple.fiip_backend.user.dto.*;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import com.exmple.fiip_backend.user.dto.MemberResponse;
-import com.exmple.fiip_backend.user.dto.PlaylistSummary;
-import com.exmple.fiip_backend.user.dto.SignupRequest;
 import com.exmple.fiip_backend.user.service.MemberService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -16,6 +13,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 import org.springframework.security.core.annotation.CurrentSecurityContext;
 import org.springframework.web.bind.annotation.*;
+
 
 @Tag(name = "회원", description = "회원가입, 내 플레이리스트, 회원 탈퇴 API")
 @RestController // json요청과 응답 처리
@@ -46,6 +44,15 @@ public class MemberController {
         return memberService.getMyProfile(email);
     }
 
+    @Operation(summary = "내 프로필 수정", description = "닉네임과 프로필 이미지를 수정합니다")
+    @PatchMapping("/me")
+    public ProfileResponse updateMyProfile(
+            @AuthenticationPrincipal String eamil,
+            @RequestBody ProfileUpdateRequest request
+    ) {
+        return memberService.updateMMyProfile(eamil, request);
+    }
+
     @Operation(summary = "내가 만든 플레이리스트 조회", description = "로그인한 회원이 만든 플레이리스트 목록을 조회합니다.")
     @GetMapping("me/playlists/created") // 주소설정
     public List<PlaylistSummary> getCreatedPlaylists (
@@ -67,6 +74,14 @@ public class MemberController {
     @GetMapping("/me/playlists/saved")
     public List<PlaylistSummary> getSavedPlaylists(@AuthenticationPrincipal String email) {
         return memberService.getSavedPlaylists(email);
+    }
+
+    @Operation(summary = "내가 공유한 플레이리스트 조회", description = "로그인한 회원의 플레이리스트를 최초 공유 시각 기준 최신순으로 조회합니다.")
+    @GetMapping("/me/playlists/shared")
+    public List<SharedPlaylistResponse> getSharedPlaylists(
+            @CurrentSecurityContext(expression = "authentication.details") Long memberId
+    ) {
+        return memberService.getSharedPlaylists(memberId);
     }
 
     public record ArchivePlaylistRequest(String shareToken) {

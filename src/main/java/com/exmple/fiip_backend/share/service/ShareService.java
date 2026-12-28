@@ -9,6 +9,8 @@ import com.exmple.fiip_backend.share.dto.ShareDto;
 import com.exmple.fiip_backend.share.dto.ShareReq;
 import com.exmple.fiip_backend.share.entity.Share;
 import com.exmple.fiip_backend.share.repository.ShareRepo;
+import com.exmple.fiip_backend.user.domain.SharedPlaylist;
+import com.exmple.fiip_backend.user.repository.SharedPlaylistRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -22,12 +24,17 @@ public class ShareService {
     private final ShareRepo shareRepo;
     private final PlaylistRepo playlistRepo;
     private final SongRepo songRepo;
+    private final SharedPlaylistRepository sharedPlaylistRepository;
     private static final String BASE_URL = "http://localhost:8080/api/share/";
 
-    public ShareService(ShareRepo shareRepo, PlaylistRepo playlistRepo, SongRepo songRepo) {
+    public ShareService(ShareRepo shareRepo,
+                        PlaylistRepo playlistRepo,
+                        SongRepo songRepo,
+                        SharedPlaylistRepository sharedPlaylistRepository) {
         this.shareRepo = shareRepo;
         this.playlistRepo = playlistRepo;
         this.songRepo = songRepo;
+        this.sharedPlaylistRepository = sharedPlaylistRepository;
     }
 
     public ShareDto createLink(ShareReq req) {
@@ -42,6 +49,22 @@ public class ShareService {
                 });
 
         return new ShareDto(BASE_URL + share.getShareToken(), share.getShareToken());
+    }
+
+    public ShareDto createLink(Long memberId,ShareReq req) {
+        ShareDto link = createLink(req);
+
+        // 이미 공유한 기록이 있는지 확인
+        if (!sharedPlaylistRepository.existsByMemberIdAndPlaylistId(
+                memberId, req.getPlaylistId())) {
+
+            // 공유한 기록이 없으면 저장
+            sharedPlaylistRepository.save(
+                    new SharedPlaylist(memberId, req.getPlaylistId())
+            );
+        }
+
+        return link;
     }
 
     @Transactional(readOnly = true)
