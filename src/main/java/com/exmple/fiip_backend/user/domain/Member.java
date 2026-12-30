@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import org.hibernate.annotations.ColumnDefault;
 
 @Entity // 이 클래스를 DB테이블과 연결
 @Getter // 조회 메서드를 자동 생성
@@ -37,6 +38,10 @@ public class Member {
 
     @Column(name = "profile_image_url", length = 500)
     private String profileImageUrl;
+
+    @Column(name = "total_listening_seconds", nullable = false) // 칼럼 만듬
+    @ColumnDefault("0") // 기본값은 0
+    private long totalListeningSeconds = 0L; // 자바에서 0으로 설정
 
 
     // 초기화

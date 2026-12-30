@@ -84,6 +84,23 @@ public class MemberController {
         return memberService.getSharedPlaylists(memberId);
     }
 
+    @Operation(summary = "청취시간 추가", description = "회원의 청취시간을 누적합니다") // 스웨겅
+    @PostMapping("me/listeningtime") // 주소설정
+    public
+    ResponseEntity<Void> // HTTP의 응답을 담는다, 응답을 줄건 없다
+    addListeningTime(
+            @CurrentSecurityContext(expression = "authentication.details") Long memberId, // 로그인한 회원의 인증 정보에서 회원 정보를 꺼넴
+            @RequestBody ListeningTimeRequest request // 응답 데이터를 받는다
+    ) {
+        memberService.addListeningTime(memberId, request); // 회원을 찾아서 시간을 저장
+        return ResponseEntity // HTTP
+                .noContent() // 204
+                .build(); // 설정한 내용으로 응답 객체를 완성
+    }
+
+
+
+
     public record ArchivePlaylistRequest(String shareToken) {
     }
     @Operation(summary = "회원 탈퇴", description = "로그인한 회원을 탈퇴 처리합니다. 성공 시 204를 반환합니다.")
