@@ -98,7 +98,13 @@ public class MemberController {
                 .build(); // 설정한 내용으로 응답 객체를 완성
     }
 
-
+    @Operation(summary = "총 청취시간 조회", description = "회원의 총 청취시간을 조회합니다") // 스웨거
+    @GetMapping("me/listening-stats") // api설정
+    public ListeningStatsResponse getListeningStats(
+            @CurrentSecurityContext(expression = "authentication.details") Long memberId // 회원 정보를 가저옴
+    ) {
+        return memberService.getListeningStats(memberId); // 회원의 청취시간 조회ㅣ
+    }
 
 
     public record ArchivePlaylistRequest(String shareToken) {
