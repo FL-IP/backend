@@ -196,6 +196,48 @@ public class MemberService {
         return sharedPlaylistRepository.findSharedPlaylistsByMemberId(memberId);
     }
 
+    @Transactional // DB작업을 하나의 작업 단위로 묶는다
+    public void addListeningTime(Long memberId, ListeningTimeRequest request) {
+        Long seconds = request.seconds(); //청취시간을 꺼네 저장
+
+        // 만약 청취시간이 없거나, 0이면
+        if (seconds == null || seconds <= 0) {
+            // 오류 발생
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST, "잘못된 청취시간 입니다" // 400
+            );
+        }
+
+        int result = memberRepository.addListeningTime(memberId, seconds); // 청취시간 추가
+        // 수정되면 1 수정이 안되면 0
+
+        // 만약 0이면
+        if (result == 0) {
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND, "회원을 찾을 수 없습니다" // 404
+            );
+        }
+    }
+
+
+    // 총 청취시간 조회 메서드
+    public ListeningStatsResponse getListeningStats(Long memberId) {
+
+
+
+        // 회원을 찾는다
+        Member member = memberRepository.findById(memberId)
+                .orElseThrow( // 만약 없으면
+                        () -> new ResponseStatusException(
+                HttpStatus.NOT_FOUND, "회원을 찾을 수 없습니다" //404
+        ));
+
+        return new ListeningStatsResponse(member.getTotalListeningSeconds()); // 청취시간을 준당
+    }
+
+
+
+
     // 회원 삭제
     public void deletMember(Long memberId) {
         memberRepository.deleteById(memberId);

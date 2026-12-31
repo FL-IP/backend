@@ -2,6 +2,9 @@ package com.exmple.fiip_backend.user.repository;
 
 import com.exmple.fiip_backend.user.domain.Member;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
 import java.util.Optional;
 
@@ -13,4 +16,15 @@ public interface MemberRepository extends JpaRepository<Member, Long> {
     Optional<Member> // member객체가 들어 있을수도 있다?
     findByEmail(String email); // 이메일을 가저음
     boolean existsByIdAndEmail(Long id, String email); // ID와 이메일이 둘 다 일치하는 회원이 있는지 확인한다
+
+    @Modifying // 데이터를 변경하는 퀴리
+    // 쿼리
+    @Query(""" 
+    UPDATE Member m SET m.totalListeningSeconds = 
+    m.totalListeningSeconds + :seconds
+    WHERE m.id = :memberId""")
+    int addListeningTime(
+            @Param("memberId") Long memberId, // 수정된 Db행의 개수를 반환
+            @Param("seconds") Long seconds // 청취시간을 추가하는 메서드 이름
+    );
 }
